@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="join-page">
+  <div class="join-container">
+    <div class="join-logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="#9146ff"/>
+        <path d="M12 10h3v10h-3zM19 10h3v7h-3z" fill="white"/>
+        <rect x="8" y="28" width="24" height="3" rx="1.5" fill="white" opacity="0.4"/>
+      </svg>
+      <span>ChatApp</span>
+    </div>
+
+    <div class="join-card">
+      <h1>Welcome to ChatApp</h1>
+      <p class="join-subtitle">Enter your name to jump in</p>
+
+      <form id="joinForm">
+        <div class="form-group">
+          <label for="username">Your Name</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Enter your name"
+            maxlength="30"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">Join</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('joinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      if (!username) return;
+      sessionStorage.setItem('username', username);
+      window.location.href = 'room.html?channel=default-room';
+    });
+  </script>
+</body>
+</html>
